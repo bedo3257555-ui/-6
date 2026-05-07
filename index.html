@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>متابع عبد الرحمن</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/tabler-icons.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+
+<div class="hdr">
+  <div class="hdr-top">
+    <div class="hdr-avatar">ع</div>
+    <div class="hdr-name">عبد الرحمن الشرقاوي<span>إشراف د. أحمد · 1,460 kcal</span></div>
+    <div class="hdr-date" id="hdr-date"></div>
+  </div>
+  <div class="cal-row">
+    <div class="ring-wrap">
+      <svg viewBox="0 0 72 72" width="72" height="72">
+        <circle cx="36" cy="36" r="31" fill="none" stroke="#ECEEF2" stroke-width="7"/>
+        <circle cx="36" cy="36" r="31" fill="none" stroke="url(#rg)" stroke-width="7"
+          stroke-dasharray="194.8" id="ring-arc" stroke-dashoffset="194.8" stroke-linecap="round"/>
+        <defs><linearGradient id="rg" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#00B87A"/><stop offset="100%" stop-color="#0088CC"/>
+        </linearGradient></defs>
+      </svg>
+      <div class="ring-center">
+        <div class="ring-num" id="ring-num">0</div>
+        <div class="ring-unit">kcal</div>
+      </div>
+    </div>
+    <div class="cal-right">
+      <div class="stat-row">
+        <div class="stat-box"><div class="stat-val" id="hdr-con" style="color:var(--teal)">0</div><div class="stat-lbl">مستهلك</div></div>
+        <div class="stat-box"><div class="stat-val" id="hdr-rem" style="color:var(--txt2)">1,460</div><div class="stat-lbl">متبقي</div></div>
+      </div>
+      <div class="macro-row">
+        <div class="mpill"><div class="mpill-val" id="mp-p" style="color:var(--teal)">0g</div><div class="mpill-lbl">بروتين</div></div>
+        <div class="mpill"><div class="mpill-val" id="mp-c" style="color:var(--blue)">0g</div><div class="mpill-lbl">كارب</div></div>
+        <div class="mpill"><div class="mpill-val" id="mp-f" style="color:var(--amber)">0g</div><div class="mpill-lbl">دهون</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="panels-wrap">
+
+  <div class="panel active" id="panel-food">
+    <div class="card">
+      <div class="chd">
+        <div class="chd-icon" style="background:var(--blue-bg);color:var(--blue)"><i class="ti ti-droplet"></i></div>
+        <div class="chd-title">الماء اليومي · 2 لتر</div>
+        <div class="chd-badge" id="wbadge" style="background:var(--blue-bg);color:#004E7A">0 / 8</div>
+      </div>
+      <div class="water-cups" id="wcups"></div>
+    </div>
+    <div id="meals-wrap"></div>
+    <div>
+      <div class="sec-lbl" style="margin-bottom:7px">سجل اليوم</div>
+      <div class="card" id="log-list"><div class="empty-msg"><i class="ti ti-bowl"></i>لم تختر أي وجبة بعد</div></div>
+    </div>
+    <div class="card">
+      <div class="chd">
+        <div class="chd-icon" style="background:#E6FAF4;color:#00B87A"><i class="ti ti-circle-check"></i></div>
+        <div class="chd-title">■ المسموح ■</div>
+      </div>
+      <div class="cbody" style="font-size:12.5px;line-height:2;color:var(--txt2)">
+        ● <b>1 حصة فاكهة يومياً</b> — 3 م.ص سكر أو عسل أو مربى أو تمر أو ديبس تمر أو ديبس رمان = حصة فاكهة<br>
+        ● <b>النوم بعد الأكل بساعتين</b> والنوم المبكر قبل الساعة 11 ليلاً<br>
+        ● <b>2 لتر ماء</b> على 8 مرات على مدار اليوم<br>
+        ● الشاشات الإلكترونية <b>120 دقيقة</b> على الأكثر
+      </div>
+    </div>
+    <div class="card">
+      <div class="chd">
+        <div class="chd-icon" style="background:var(--red-bg);color:var(--red)"><i class="ti ti-ban"></i></div>
+        <div class="chd-title">☠ الممنوع ☠</div>
+      </div>
+      <div class="cbody" style="font-size:12.5px;line-height:2;color:var(--red)">
+        المشروبات الغازية • المسليات المصنعة • العصائر (خصوصاً عصير القصب) • الشوكولاتة • الشيبسى • الكاراتيه • الإندومى • المنتجات المحفوظة والمصنعة والألوان الصناعية • الحلويات • المقليات
+      </div>
+    </div>
+    <button class="btn-pri" onclick="saveDay()"><i class="ti ti-device-floppy" style="font-size:17px"></i> حفظ يوم اليوم في السجل</button>
+  </div>
+
+  <div class="panel" id="panel-nf">
+    <div class="card">
+      <div class="chd">
+        <div class="chd-icon" style="background:#FEECE7;color:#8B3000"><i class="ti ti-flame"></i></div>
+        <div class="chd-title">السعرات الحرارية</div>
+      </div>
+      <div class="cbody">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:9px">
+          <div><span id="nf-con" style="font-size:26px;font-weight:800">0</span><span style="font-size:11px;color:var(--txt3);margin-right:4px">مستهلك</span></div>
+          <div style="text-align:left"><div style="font-size:10px;color:var(--txt3)">متبقي</div><div style="font-size:17px;font-weight:700;color:var(--teal)" id="nf-rem">1,460</div></div>
+        </div>
+        <div class="prog-bg"><div class="prog-fill" id="nf-cbar" style="width:0%"></div></div>
+        <div style="font-size:10px;color:var(--txt3);text-align:left;margin-top:4px"><span id="nf-cpct">0%</span> من 1,460 kcal</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="chd">
+        <div class="chd-icon" style="background:var(--blue-bg);color:var(--blue)"><i class="ti ti-dna"></i></div>
+        <div class="chd-title">المغذيات الكبرى</div>
+      </div>
+      <div class="cbody">
+        <div class="nf-grid">
+          <div class="nf-cell"><div class="nf-cell-val" id="nf-prot" style="color:var(--teal)">0g</div><div class="nf-cell-lbl">بروتين</div></div>
+          <div class="nf-cell"><div class="nf-cell-val" id="nf-carb" style="color:var(--blue)">0g</div><div class="nf-cell-lbl">كربوهيدرات</div></div>
+          <div class="nf-cell"><div class="nf-cell-val" id="nf-fat" style="color:var(--amber)">0g</div><div class="nf-cell-lbl">دهون</div></div>
+          <div class="nf-cell"><div class="nf-cell-val" id="nf-fiber">0g</div><div class="nf-cell-lbl">ألياف</div></div>
+          <div class="nf-cell"><div class="nf-cell-val" id="nf-sugar">0g</div><div class="nf-cell-lbl">سكر</div></div>
+          <div class="nf-cell"><div class="nf-cell-val" id="nf-sodium">0mg</div><div class="nf-cell-lbl">صوديوم</div></div>
+        </div>
+        <div class="nf-bar-row"><span class="nf-bar-lbl">بروتين</span><div class="nf-bar-bg"><div class="nf-bar-fill" id="bar-p" style="background:var(--teal);width:0%"></div></div><span class="nf-bar-pct" id="bpct-p">0%</span></div>
+        <div class="nf-bar-row"><span class="nf-bar-lbl">كربوهيدرات</span><div class="nf-bar-bg"><div class="nf-bar-fill" id="bar-c" style="background:var(--blue);width:0%"></div></div><span class="nf-bar-pct" id="bpct-c">0%</span></div>
+        <div class="nf-bar-row"><span class="nf-bar-lbl">دهون</span><div class="nf-bar-bg"><div class="nf-bar-fill" id="bar-f" style="background:var(--amber);width:0%"></div></div><span class="nf-bar-pct" id="bpct-f">0%</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="chd">
+        <div class="chd-icon" style="background:#FEF3E2;color:#7A5200"><i class="ti ti-list-details"></i></div>
+        <div class="chd-title">تفصيل الوجبات</div>
+      </div>
+      <div id="nf-bd"><div class="empty-msg"><i class="ti ti-salad"></i>لم تختر وجبات بعد</div></div>
+    </div>
+  </div>
+
+  <div class="panel" id="panel-med">
+    <div class="card">
+      <div class="chd">
+        <div class="chd-icon" style="background:var(--teal-bg);color:var(--teal)"><i class="ti ti-pill"></i></div>
+        <div class="chd-title">التزامك بالأدوية اليوم</div>
+        <div class="chd-badge" id="med-frac" style="background:var(--teal-bg);color:#006644">0 / 7</div>
+      </div>
+      <div class="cbody" style="padding-top:0">
+        <div class="prog-bg"><div class="prog-fill" id="med-pbar" style="width:0%"></div></div>
+      </div>
+    </div>
+    <div class="med-note"><i class="ti ti-alert-circle"></i>تناول الأدوية في مواعيدها تماماً كما وصف د. أحمد</div>
+    <div id="med-grid"></div>
+  </div>
+
+  <div class="panel" id="panel-hist">
+    <div id="streak-wrap"></div>
+    <div id="hist-list"></div>
+    <button class="btn-sec" onclick="exportExcel()"><i class="ti ti-file-spreadsheet" style="font-size:16px"></i> تصدير تقرير Excel للطبيب</button>
+    <button class="btn-del" onclick="clearHistory()"><i class="ti ti-trash" style="font-size:14px"></i> مسح كامل السجل</button>
+  </div>
+
+</div>
+
+<div class="nav">
+  <button class="nav-btn active" onclick="switchTab('food',this)">
+    <i class="ti ti-salad"></i><span>الوجبات</span><div class="nav-dot"></div>
+  </button>
+  <button class="nav-btn" onclick="switchTab('nf',this)">
+    <i class="ti ti-chart-donut"></i><span>التغذية</span><div class="nav-dot"></div>
+  </button>
+  <button class="nav-btn" onclick="switchTab('med',this)">
+    <i class="ti ti-pill"></i><span>الدواء</span><div class="nav-dot"></div>
+  </button>
+  <button class="nav-btn" onclick="switchTab('hist',this)">
+    <i class="ti ti-calendar-stats"></i><span>السجل</span><div class="nav-dot"></div>
+  </button>
+</div>
+
+<div class="toast" id="toast"></div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
